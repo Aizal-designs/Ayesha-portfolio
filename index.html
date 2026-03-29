@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayesha Javed Portfolio</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+  <h2>Ayesha</h2>
+  <div>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#skills" class="nav-link">Skills</a>
+    <a href="#projects" class="nav-link">Projects</a>
+    <button onclick="toggleMode()">Mode</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>Ayesha Javed</h1>
+    <p>Content Writer | Online Tutor</p>
+    <p>ayeshaajaved75@gmail.com</p>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="hidden">
+  <h2>About Me</h2>
+  <p>I am a Mathematics student with strong interest in writing, teaching, and research. I enjoy helping students understand concepts and creating professional content.</p>
+  <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="hidden">
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="card">Content Writing</div>
+    <div class="card">Academic Writing</div>
+    <div class="card">Python Programming</div>
+    <div class="card">Online Teaching</div>
+    <div class="card">Communication</div>
+    <div class="card">Canva / MS Word</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="hidden">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Academic Writing</h3>
+      <p>Structured assignments with research.</p>
+      <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a">
+    </div>
+
+    <div class="card">
+      <h3>Teaching</h3>
+      <p>Helping students improve performance.</p>
+      <img src="https://images.unsplash.com/photo-1588072432836-e10032774350">
+    </div>
+
+    <div class="card">
+      <h3>Python Practice</h3>
+      <p>Basic programming and logic building.</p>
+      <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="hidden">
+  <h2>Contact</h2>
+  <p>Email: ayeshaajaved75@gmail.com</p>
+  <p>Phone: +923470743608</p>
+</section>
+
+<script>
+function toggleMode() {
+  document.body.classList.toggle("light");
+}
+
+/* SCROLL ANIMATION */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+});
+document.querySelectorAll(".hidden").forEach(el => observer.observe(el));
+
+/* NAV CLICK ACTIVE */
+const navLinks = document.querySelectorAll(".nav-link");
+
+navLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.forEach(l => l.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+
+/* 🔥 PERFECT SCROLL ACTIVE */
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+  let currentSection = "";
+
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop;
+    const sectionHeight = section.clientHeight;
+
+    if (window.scrollY >= sectionTop - sectionHeight / 3) {
+      currentSection = section.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove("active");
+
+    if (link.getAttribute("href") === "#" + currentSection) {
+      link.classList.add("active");
+    }
+  });
+});
+
+/* DEFAULT ACTIVE */
+window.addEventListener("load", () => {
+  document.querySelector('.nav-link[href="#about"]').classList.add("active");
+});
+</script>
+
+</body>
+</html>
